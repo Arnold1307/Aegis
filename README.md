@@ -1,30 +1,32 @@
-# Schild – Anwendungssicherheit und Lieferkette
+# Aegis – Anwendungssicherheit und Lieferkette
+
+> **Name:** Schild der Athene: schützt Code und Lieferkette. (Arbeitstitel bis 12.12.2026: Schild)
 
 > Status: **Entwurf** (Specs zur Freigabe, kein Code) · Phase 7 der SDLC-Kette · Angelegt 12.12.2026 · Herkunft: WS-12 A-2/A-5/A-6 (Scans, Dependabot) · Entscheidung: `sdlc-plattform/adr/ADR-005-phasenprojekte.md`
 
 ## In einfachen Worten
 
-Schild ist die Sicherheitsschleuse der Kette. Er prüft Code, Abhängigkeiten, Container und Konfiguration mit bewährten Scannern, entscheidet nach einer schriftlich festgelegten Richtlinie, ob ein Artefakt weiter darf, und verwaltet Ausnahmen mit Begründung und Ablaufdatum. Außerdem überwacht Schild die Software **nach** dem Release: Wird morgen eine Schwachstelle in einer Bibliothek bekannt, die in Produktion läuft, meldet Schild sie an Einsatz und Rampe.
+Aegis ist die Sicherheitsschleuse der Kette. Er prüft Code, Abhängigkeiten, Container und Konfiguration mit bewährten Scannern, entscheidet nach einer schriftlich festgelegten Richtlinie, ob ein Artefakt weiter darf, und verwaltet Ausnahmen mit Begründung und Ablaufdatum. Außerdem überwacht Aegis die Software **nach** dem Release: Wird morgen eine Schwachstelle in einer Bibliothek bekannt, die in Produktion läuft, meldet Aegis sie an Phoenix und Slipway.
 
-**Beispiel:** Der Scan findet in `shop-backend@sha256:ab12…` eine kritische CVE in einer JSON-Bibliothek, für die ein Fix existiert. Die Richtlinie sagt: kritisch mit Fix blockiert. Schild meldet `security.gate_evaluated: fail`, und Rampe deployt nicht. Zwei Wochen später wird für eine Bibliothek in der laufenden Version 3.2.0 eine aktiv ausgenutzte Lücke bekannt. Dependency-Track schlägt an, Schild meldet `vulnerability.detected` (KEV = ja), und Einsatz eröffnet einen Incident.
+**Beispiel:** Der Scan findet in `shop-backend@sha256:ab12…` eine kritische CVE in einer JSON-Bibliothek, für die ein Fix existiert. Die Richtlinie sagt: kritisch mit Fix blockiert. Aegis meldet `security.gate_evaluated: fail`, und Slipway deployt nicht. Zwei Wochen später wird für eine Bibliothek in der laufenden Version 3.2.0 eine aktiv ausgenutzte Lücke bekannt. Dependency-Track schlägt an, Aegis meldet `vulnerability.detected` (KEV = ja), und Phoenix eröffnet einen Incident.
 
-## Was Schild macht und was nicht
+## Was Aegis macht und was nicht
 
 | Macht | Macht nicht |
 |---|---|
-| Scans: Secrets (Gitleaks), SAST (Semgrep), SCA (OSV-Scanner, Trivy), Container, IaC (Trivy config), DAST-Baseline (OWASP ZAP) gegen `staging` | Bedrohungsmodell schreiben (Bauplan) |
-| Richtlinie als Code (OPA/Rego): was blockiert, was warnt | SBOM erzeugen (Werkbank; Schild bewertet sie) |
+| Scans: Secrets (Gitleaks), SAST (Semgrep), SCA (OSV-Scanner, Trivy), Container, IaC (Trivy config), DAST-Baseline (OWASP ZAP) gegen `staging` | Bedrohungsmodell schreiben (Keystone) |
+| Richtlinie als Code (OPA/Rego): was blockiert, was warnt | SBOM erzeugen (Foundry; Aegis bewertet sie) |
 | Ausnahmen als OpenVEX-Dateien im Repo, Freigabe per PR (Security, Vier-Augen), mit Ablauf | Pen-Tests oder Red-Teaming ersetzen |
-| Dauerhafte Überwachung deployter SBOMs (Dependency-Track) | Incidents führen (Einsatz) |
-| Abhängigkeits-Updates (Renovate) und Repo-Hygiene (OpenSSF Scorecard) | Geheimnisse verwalten (Pforte) |
+| Dauerhafte Überwachung deployter SBOMs (Dependency-Track) | Incidents führen (Phoenix) |
+| Abhängigkeits-Updates (Renovate) und Repo-Hygiene (OpenSSF Scorecard) | Geheimnisse verwalten (Portcullis) |
 | Melde-Fristen nach EU Cyber Resilience Act unterstützen (falls ein Produkt in Verkehr gebracht wird) | Rechtsberatung |
 
 ## Stellung in der Kette
 
 ```
-Werkbank ──schild scan──► Schild ──security.gate_evaluated──► Rampe (Deploy-Richtlinie), company-mcp (Nachweis)
-Rampe release.deployed ──► Schild (SBOM in Dependency-Track) ──vulnerability.detected──► Einsatz, Rampe
-Prüfstand: zeigt Schild-Befunde im Review an (read-only)
+Foundry ──aegis scan──► Aegis ──security.gate_evaluated──► Slipway (Deploy-Richtlinie), company-mcp (Nachweis)
+Slipway release.deployed ──► Aegis (SBOM in Dependency-Track) ──vulnerability.detected──► Phoenix, Slipway
+Prüfstand: zeigt Aegis-Befunde im Review an (read-only)
 ```
 
 ## Specs
@@ -38,7 +40,7 @@ Prüfstand: zeigt Schild-Befunde im Review an (read-only)
 
 ## Geplanter Stack
 
-Python 3.12 (CLI `schild`, Befund-Dienst mit FastAPI und PostgreSQL), OPA/conftest, OWASP Dependency-Track (eingebunden, Compose), Scanner als gepinnte Container, Renovate.
+Python 3.12 (CLI `aegis`, Befund-Dienst mit FastAPI und PostgreSQL), OPA/conftest, OWASP Dependency-Track (eingebunden, Compose), Scanner als gepinnte Container, Renovate.
 
 ## Stand
 

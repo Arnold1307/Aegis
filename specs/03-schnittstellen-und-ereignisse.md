@@ -1,4 +1,4 @@
-# Schild 03: CLI, Richtlinie, Ausnahmen und Ereignisse
+# Aegis 03: CLI, Richtlinie, Ausnahmen und Ereignisse
 
 Status: Entwurf · 12.12.2026
 
@@ -6,12 +6,12 @@ Status: Entwurf · 12.12.2026
 
 | Befehl | Zweck | Aufrufer |
 |---|---|---|
-| `schild scan [--sbom <datei>] [--image <digest>] [--repo .]` | Scans + Richtlinie, SARIF und `schild-result.json` | Werkbank-Stufe `scan`, lokal |
-| `schild dast --target <url> --service <name>` | ZAP-Baseline | Rampe nach `staging`-Deploy, nächtlich |
-| `schild vex new\|check` | Ausnahme anlegen bzw. Format und Ablauf prüfen | DEV, Security, CI |
-| `schild policy test` | Rego-Tests der Richtlinie | dieses Repo |
+| `aegis scan [--sbom <datei>] [--image <digest>] [--repo .]` | Scans + Richtlinie, SARIF und `aegis-result.json` | Foundry-Stufe `scan`, lokal |
+| `aegis dast --target <url> --service <name>` | ZAP-Baseline | Slipway nach `staging`-Deploy, nächtlich |
+| `aegis vex new\|check` | Ausnahme anlegen bzw. Format und Ablauf prüfen | DEV, Security, CI |
+| `aegis policy test` | Rego-Tests der Richtlinie | dieses Repo |
 
-## `schild-result.json` (Auszug)
+## `aegis-result.json` (Auszug)
 
 ```json
 { "artifact_digest": "sha256:ab12…", "policy_version": "v1.3.0", "result": "fail",
@@ -26,7 +26,7 @@ Status: Entwurf · 12.12.2026
 | Methode und Pfad | Zweck | App-Rolle |
 |---|---|---|
 | `POST /api/v1/results` | Ergebnis hochladen | `security.write` |
-| `GET /api/v1/gates/{digest}?environment=` | Gate für Rampe (für `production` inkl. DAST) | `security.read` |
+| `GET /api/v1/gates/{digest}?environment=` | Gate für Slipway (für `production` inkl. DAST) | `security.read` |
 | `POST /api/v1/hooks/dependency-track` | Webhook aus Dependency-Track (HMAC) | intern |
 | `GET /api/v1/vulnerabilities?release_id=` | offene Schwachstellen je Release | `security.read` |
 
@@ -44,11 +44,11 @@ Status: Entwurf · 12.12.2026
 
 | Nachbar | Was |
 |---|---|
-| Werkbank | ruft `schild scan`; liefert SBOM-Pfad und Digest |
-| Rampe | `GET /gates/{digest}`; ruft `schild dast` nach `staging` |
+| Foundry | ruft `aegis scan`; liefert SBOM-Pfad und Digest |
+| Slipway | `GET /gates/{digest}`; ruft `aegis dast` nach `staging` |
 | Prüfstand | liest SARIF aus `out/security/` und zeigt Befunde im Review (nicht blockierend) |
-| Einsatz | konsumiert `vulnerability.detected` (Feed); bei `actively_exploited` sofortige Übergabe per HTTP mit Receipt (Annahmepflicht, weil Fristen laufen) |
-| Pforte, ACTOR | Besitzer aus `catalog/secrets.yaml` (Pforte) ermitteln; Rotationsaufgabe als ACTOR-Aufgabe (Übergabe mit Receipt, App-Rolle `handoff.write`) |
+| Phoenix | konsumiert `vulnerability.detected` (Feed); bei `actively_exploited` sofortige Übergabe per HTTP mit Receipt (Annahmepflicht, weil Fristen laufen) |
+| Portcullis, ACTOR | Besitzer aus `catalog/secrets.yaml` (Portcullis) ermitteln; Rotationsaufgabe als ACTOR-Aufgabe (Übergabe mit Receipt, App-Rolle `handoff.write`) |
 | company-mcp | Nachweis übernimmt Gate-Ergebnis je Digest; Lücken `SECURITY_GATE_FAILED`, `EXCEPTION_EXPIRED` |
-| Bauplan | liest `threats.yaml` für DAST-Pflicht |
+| Keystone | liest `threats.yaml` für DAST-Pflicht |
 | Katalog | Feld `cra_scope` je Projekt (neu, Standard `false`) |
