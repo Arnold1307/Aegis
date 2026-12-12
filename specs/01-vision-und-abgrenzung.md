@@ -1,4 +1,4 @@
-# Schild 01: Vision und Abgrenzung
+# Aegis 01: Vision und Abgrenzung
 
 Status: Entwurf · 12.12.2026 · Übernimmt aus WS-12: A-5 (Scans), A-6 (Abhängigkeits-Updates); AK-2 (Secret im PR)
 
@@ -19,22 +19,22 @@ Jedes Artefakt wird vor dem Deploy nach einer versionierten Richtlinie bewertet.
 
 | Rolle | Tut |
 |---|---|
-| DEV | sieht Befunde im PR und lokal (`schild scan`), schlägt Ausnahmen per PR vor |
+| DEV | sieht Befunde im PR und lokal (`aegis scan`), schlägt Ausnahmen per PR vor |
 | Security | pflegt Richtlinie, genehmigt Ausnahmen (Vier-Augen über CODEOWNERS), bewertet Meldepflicht |
-| Rampe | fragt Gate-Ergebnis für einen Digest ab |
-| Einsatz | erhält `vulnerability.detected` |
+| Slipway | fragt Gate-Ergebnis für einen Digest ab |
+| Phoenix | erhält `vulnerability.detected` |
 | Auditor | liest Gate-Ergebnisse, Ausnahmen und Ablauf im Nachweis |
 
 ## Abgrenzung
 
 | Nachbar | Grenze |
 |---|---|
-| Werkbank | erzeugt SBOM und Provenance; Schild bewertet. Werkbank ruft `schild scan` als Stufe. |
-| Prüfstand | bleibt read-only Review. Sein Secret-Scan dient dem Schutz der eigenen Ausgaben (keine Geheimnisse loggen) und als früher Hinweis. Das **blockierende** Secret-Gate ist Schild. Prüfstand zeigt Schild-SARIF im Review an. **Vorhandener Code zieht um:** `pruefstand-sbom` und `manifest_inventory.py` werden durch die Werkbank-SBOM abgelöst; `license_policy.py` (Lizenzklassifikation auf CycloneDX, `CRITICAL` blockiert) und die Lizenzregeln aus `security_cli.py` werden nach Schild übernommen und dort Teil der Richtlinie (A-2). Im Prüfstand bleibt höchstens ein Aufruf von Schild. |
-| Bauplan | liefert `threats.yaml`. Schild nutzt es zur Auswahl (z. B. DAST Pflicht bei offenen Spoofing/Tampering-Einträgen) und meldet akzeptierte Risiken nicht doppelt. |
-| Rampe | verifiziert Provenance und Signatur vor dem Deploy (eigene Stufe); fragt Schild-Gate ab. Schild deployt nichts. |
-| Pforte | Geheimnis-Inventar, Konvention und Rotationsregeln gehören Pforte. Schild findet geleakte Geheimnisse und legt über ACTOR eine Rotationsaufgabe für den Besitzer laut Pforte-Inventar an. |
-| Einsatz | führt den Incident bei aktiv ausgenutzter Lücke; Schild liefert betroffene Releases. |
+| Foundry | erzeugt SBOM und Provenance; Aegis bewertet. Foundry ruft `aegis scan` als Stufe. |
+| Prüfstand | bleibt read-only Review. Sein Secret-Scan dient dem Schutz der eigenen Ausgaben (keine Geheimnisse loggen) und als früher Hinweis. Das **blockierende** Secret-Gate ist Aegis. Prüfstand zeigt Aegis-SARIF im Review an. **Vorhandener Code zieht um:** `pruefstand-sbom` und `manifest_inventory.py` werden durch die Foundry-SBOM abgelöst; `license_policy.py` (Lizenzklassifikation auf CycloneDX, `CRITICAL` blockiert) und die Lizenzregeln aus `security_cli.py` werden nach Aegis übernommen und dort Teil der Richtlinie (A-2). Im Prüfstand bleibt höchstens ein Aufruf von Aegis. |
+| Keystone | liefert `threats.yaml`. Aegis nutzt es zur Auswahl (z. B. DAST Pflicht bei offenen Spoofing/Tampering-Einträgen) und meldet akzeptierte Risiken nicht doppelt. |
+| Slipway | verifiziert Provenance und Signatur vor dem Deploy (eigene Stufe); fragt Aegis-Gate ab. Aegis deployt nichts. |
+| Portcullis | Geheimnis-Inventar, Konvention und Rotationsregeln gehören Portcullis. Aegis findet geleakte Geheimnisse und legt über ACTOR eine Rotationsaufgabe für den Besitzer laut Portcullis-Inventar an. |
+| Phoenix | führt den Incident bei aktiv ausgenutzter Lücke; Aegis liefert betroffene Releases. |
 
 ## Recherche: Stand der Praxis
 
@@ -52,6 +52,6 @@ Quellen: [OWASP Dependency-Track](https://owasp.org/dependencytrack), [DefectDoj
 
 ## Nicht-Ziele
 
-- Kein eigener Scanner. Schild integriert, bewertet und verwaltet.
+- Kein eigener Scanner. Aegis integriert, bewertet und verwaltet.
 - Kein vollständiges ASPM in M1–M2.
 - Keine automatische Behebung über Renovate-PRs hinaus.
