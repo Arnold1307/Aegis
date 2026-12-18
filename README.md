@@ -2,6 +2,10 @@
 
 > **Status: Entwurf.** Die Specs warten auf Freigabe; dieses Repository enthält noch keinen Code. Aegis ist Phase 7 der SDLC-Kette.
 
+> **Lokale Testkonten:** Nicht anwendbar, da es noch keine ausfuehrbare Anwendung
+> gibt. Es gibt keine Login-Seite und daher keinen authentifizierten UI-Screenshot;
+> der aktuelle Stand besteht aus Entwurfsdokumenten und Specs.
+
 Aegis soll Artefakte vor dem Deploy anhand einer versionierten Sicherheitsrichtlinie bewerten und deployte Versionen auf neue Schwachstellen überwachen. Foundry erzeugt die SBOM; Aegis bewertet sie. Slipway entscheidet über den Deploy, Phoenix führt Incidents.
 
 ![Geplanter Aegis-Ablauf](docs/overview.svg)
