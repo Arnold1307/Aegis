@@ -5,6 +5,7 @@
 > **Lokale Testkonten:** Nicht anwendbar, da es noch keine ausfuehrbare Anwendung
 > gibt. Es gibt keine Login-Seite und daher keinen authentifizierten UI-Screenshot;
 > der aktuelle Stand besteht aus Entwurfsdokumenten und Specs.
+> [Lokaler Testdaten- und Funktionsumfang](docs/local-demo.md).
 
 Aegis soll Artefakte vor dem Deploy anhand einer versionierten Sicherheitsrichtlinie bewerten und deployte Versionen auf neue Schwachstellen überwachen. Foundry erzeugt die SBOM; Aegis bewertet sie. Slipway entscheidet über den Deploy, Phoenix führt Incidents.
 

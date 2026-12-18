@@ -11,3 +11,9 @@ Aegis ist als Sicherheitsschleuse zwischen Build und Deploy geplant. Es soll Bef
 3. Nutze den [Schnittstellenentwurf](specs/03-schnittstellen-und-ereignisse.md) für geplante CLI, API und Ereignisse; der [Umsetzungsplan](specs/04-architektur-und-plan.md) nennt Meilensteine und Abhängigkeiten.
 
 Das Repository enthält derzeit nur Entwürfe. Es gibt noch keine Installation oder ausführbare Projekt-CLI. `aegis scan` und die beschriebenen Dienste sind Zielbild, keine verfügbaren Befehle.
+
+## Lokale Testdaten
+
+Es gibt weder Testkonten noch ausführbare Testdaten oder eine Login-Oberfläche.
+Der derzeitige Umfang und die vorgesehenen Grenzen sind in
+[docs/local-demo.md](docs/local-demo.md) dokumentiert.
