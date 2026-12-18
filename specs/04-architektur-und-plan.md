@@ -2,6 +2,8 @@
 
 Status: Entwurf · 12.12.2026
 
+[Übersicht des geplanten Sicherheitsflusses](../docs/overview.svg)
+
 ## Bauen oder einbinden
 
 | Baustein | Entscheidung |
