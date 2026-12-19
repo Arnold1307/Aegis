@@ -26,3 +26,9 @@ Geplant sind Python 3.12, FastAPI und PostgreSQL, OPA/conftest sowie gepinnte Sc
 - [Anforderungen und Akzeptanzkriterien](specs/02-anforderungen.md)
 - [Schnittstellen und Ereignisse](specs/03-schnittstellen-und-ereignisse.md)
 - [Architektur und Umsetzungsplan](specs/04-architektur-und-plan.md)
+
+## Engineering-Leitfaden und Agenten
+
+- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
+- [Agent-Anweisungen](AGENTS.md)
+- [Skills](.agents/skills/) und [Agents](.agents/agents/)
