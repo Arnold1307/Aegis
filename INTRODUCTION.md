@@ -17,3 +17,9 @@ Das Repository enthält derzeit nur Entwürfe. Es gibt noch keine Installation o
 Es gibt weder Testkonten noch ausführbare Testdaten oder eine Login-Oberfläche.
 Der derzeitige Umfang und die vorgesehenen Grenzen sind in
 [docs/local-demo.md](docs/local-demo.md) dokumentiert.
+
+## Engineering-Leitfaden und Agenten
+
+- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
+- [Agent-Anweisungen](AGENTS.md)
+- [Skills](.agents/skills/) und [Agents](.agents/agents/)
