@@ -1,0 +1,37 @@
+# Richtlinie für `aegis gate`. Repos dürfen mit einer eigenen Datei nur verschärfen.
+version = "1.0.0"
+
+# Wirkung je Schwere: fail | warn | ignore
+[secret]
+critical = "fail"
+
+[sca]                       # Schwachstelle mit verfügbarem Fix
+critical = "fail"
+high = "fail"
+medium = "warn"
+low = "ignore"
+unknown = "warn"
+
+[sca_unfixed]               # Schwachstelle ohne Fix
+critical = "warn"
+high = "warn"
+medium = "ignore"
+low = "ignore"
+unknown = "warn"
+
+[sast]
+critical = "fail"
+high = "fail"
+medium = "warn"
+low = "ignore"
+unknown = "warn"
+
+[config]
+critical = "fail"
+high = "fail"
+medium = "warn"
+low = "ignore"
+unknown = "warn"
+
+[license]
+denied = ["AGPL-3.0", "AGPL-3.0-only", "AGPL-3.0-or-later", "SSPL-1.0", "BUSL-1.1"]

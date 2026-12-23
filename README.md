@@ -1,34 +1,62 @@
-# Aegis – Anwendungssicherheit und Lieferkette
+# Aegis – Sicherheit und Lieferkette
 
-> **Status: Entwurf.** Die Specs warten auf Freigabe; dieses Repository enthält noch keinen Code. Aegis ist Phase 7 der SDLC-Kette.
+> **Eine Richtlinie über alle Scanner. Ausnahmen brauchen Grund und Besitzer und laufen von selbst ab.**
 
-> **Lokale Testkonten:** Nicht anwendbar, da es noch keine ausfuehrbare Anwendung
-> gibt. Es gibt keine Login-Seite und daher keinen authentifizierten UI-Screenshot;
-> der aktuelle Stand besteht aus Entwurfsdokumenten und Specs.
-> [Lokaler Testdaten- und Funktionsumfang](docs/local-demo.md).
+Jeder Scanner hat eigene Schwellen und eigene Ignorierlisten. Aegis liest Trivy, OSV-Scanner, Gitleaks, npm audit und SARIF und fällt eine Entscheidung. Repos dürfen die Richtlinie verschärfen, nicht aufweichen.
 
-Aegis soll Artefakte vor dem Deploy anhand einer versionierten Sicherheitsrichtlinie bewerten und deployte Versionen auf neue Schwachstellen überwachen. Foundry erzeugt die SBOM; Aegis bewertet sie. Slipway entscheidet über den Deploy, Phoenix führt Incidents.
+Status: **erste Version (0.1.0)**, Kommandozeile und GitHub Action, noch ohne Einsatz in einem fremden Team · Phase 7 der SDLC-Kette · MIT
 
-![Geplanter Aegis-Ablauf](docs/overview.svg)
+## In zwei Minuten ausprobieren
 
-## Geplanter Umfang
+Braucht Python 3.12 oder neuer. Kein Server, kein Konto.
 
-- Scanner für Secrets, Code, Abhängigkeiten, Container und Konfiguration integrieren; Ergebnisse je Digest als Gate bereitstellen.
-- Ausnahmen als OpenVEX mit Freigabe und Ablauf verwalten.
-- Deployte SBOMs mit Dependency-Track überwachen und relevante Schwachstellen an Phoenix melden.
+```bash
+git clone https://github.com/Arnold1307/Aegis.git && cd Aegis
+pip install -e ".[test]"
+python demo/run_demo.py     # erfundene Daten, Ergebnis in out/demo
+```
 
-Geplant sind Python 3.12, FastAPI und PostgreSQL, OPA/conftest sowie gepinnte Scanner-Container. `aegis scan` ist ein **geplanter**, hier noch nicht verfügbarer Befehl. Die Übernahme vorhandener Security-Workflows ist im [Umsetzungsplan](specs/04-architektur-und-plan.md) beschrieben.
+Im eigenen Repo:
 
-## Einstieg und Dokumentation
+```bash
+aegis gate security-reports --environment staging
+```
 
-- [Einführung und Onboarding](INTRODUCTION.md)
-- [Vision und Abgrenzung](specs/01-vision-und-abgrenzung.md)
-- [Anforderungen und Akzeptanzkriterien](specs/02-anforderungen.md)
-- [Schnittstellen und Ereignisse](specs/03-schnittstellen-und-ereignisse.md)
-- [Architektur und Umsetzungsplan](specs/04-architektur-und-plan.md)
+## Befehle
 
-## Engineering-Leitfaden und Agenten
+| Befehl | Zweck |
+|---|---|
+| `aegis gate <berichte…>` | vorhandene Berichte bewerten, wahlweise mit `security.gate_evaluated` |
+| `aegis scan [repo]` | Gitleaks und Trivy als gepinnte Container starten und bewerten (braucht Docker) |
+| `aegis vex new\|check` | Ausnahmen im OpenVEX-Format anlegen und auf Ablauf prüfen |
 
-- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
-- [Agent-Anweisungen](AGENTS.md)
-- [Skills](.agents/skills/) und [Agents](.agents/agents/)
+Exit-Codes: `0` in Ordnung, `1` Befund, `2` Fehler im Aufruf oder in einer Datei.
+
+Aegis schreibt Ereignisse nach `sdlc-event/v1` in eine Datei (`--events`). Prüfen und zustellen übernimmt `sdlc-events` aus [sdlc-contracts](https://github.com/Arnold1307/sdlc-contracts).
+
+**Nachgewiesen:** Ein echter Lauf über Lodestar mit Gitleaks und Trivy: 29 Commits, kein Fund, Gate offen.
+
+## In GitHub Actions
+
+```yaml
+permissions: { contents: read }
+steps:
+  - uses: actions/checkout@v7
+  - uses: Arnold1307/Aegis@main     # für den Betrieb auf einen Commit festlegen
+    with:
+      args: gate reports --environment staging
+```
+
+## Grenzen
+
+- Richtlinien sind TOML statt OPA/Rego. Das reicht für Schwellen und Fristen und spart eine Laufzeit.
+- Kein Dienst, der ausgelieferte Versionen laufend überwacht. `security.exception_granted` und `vulnerability.detected` sendet Aegis noch nicht.
+- Aegis findet selbst nichts. Es ist so gut wie die Scanner davor.
+
+## Mehr
+
+- [Einführung](INTRODUCTION.md) und [Demo im Detail](docs/local-demo.md)
+- [Engineering-Leitfaden](docs/engineering-guide.md) und [Agent-Anweisungen](AGENTS.md)
+- [Zielbild als Grafik](docs/overview.svg). Es zeigt mehr, als heute umgesetzt ist.
+- Specs: [01](specs/01-vision-und-abgrenzung.md), [02](specs/02-anforderungen.md), [03](specs/03-schnittstellen-und-ereignisse.md), [04](specs/04-architektur-und-plan.md). Sie beschreiben das Ziel; bei Abweichungen gilt der Code und der Abschnitt „Grenzen“.
+- Alle Werkzeuge zusammen: `python chain-demo/run.py` in [sdlc-plattform](https://github.com/Arnold1307/sdlc-plattform)
