@@ -6,6 +6,12 @@ Jeder Scanner hat eigene Schwellen und eigene Ignorierlisten. Aegis liest Trivy,
 
 Status: **erste Version (0.1.0)**, Kommandozeile und GitHub Action, noch ohne Einsatz in einem fremden Team · Phase 7 der SDLC-Kette · MIT
 
+## So sieht es aus
+
+![Aegis-Demo: Gate blockiert, Ausnahme wird angelegt, Gate besteht](docs/screenshots/demo.png)
+
+**Was du siehst:** Zwei Scanner-Berichte ergeben ein Urteil. Die kritische Lücke blockiert. Erst eine begründete Ausnahme mit Besitzer öffnet das Gate, und das Ergebnis nennt sie ausdrücklich. Alle Daten sind erfunden.
+
 ## In zwei Minuten ausprobieren
 
 Braucht Python 3.12 oder neuer. Kein Server, kein Konto.
@@ -52,6 +58,13 @@ steps:
 - Richtlinien sind TOML statt OPA/Rego. Das reicht für Schwellen und Fristen und spart eine Laufzeit.
 - Kein Dienst, der ausgelieferte Versionen laufend überwacht. `security.exception_granted` und `vulnerability.detected` sendet Aegis noch nicht.
 - Aegis findet selbst nichts. Es ist so gut wie die Scanner davor.
+
+## Mitwirken und Sicherheit
+
+- **`main` ist geschützt.** Nur der Inhaber `Arnold1307` kann dort pushen oder Pull Requests mergen. Force-Push und Löschen von `main` sind für alle gesperrt.
+- **Änderungen von anderen** laufen über einen eigenen Branch oder Fork und einen Pull Request. Zuständig für das Review ist laut [CODEOWNERS](.github/CODEOWNERS) der Inhaber.
+- **Keine Geheimnisse ins Repo.** `.env`-Dateien und private Schlüssel sind per `.gitignore` ausgeschlossen; Secret Scanning mit Push Protection ist eingeschaltet.
+- **Sicherheitslücken** bitte vertraulich melden: [SECURITY.md](SECURITY.md).
 
 ## Mehr
 
