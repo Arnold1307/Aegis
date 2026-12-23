@@ -35,3 +35,8 @@ Bei Widersprüchen darf dieser Leitfaden die Spezifikationen nicht stillschweige
 
 Der lokale Umfang ist in [local-demo.md](local-demo.md) beschrieben. Darin steht ausdrücklich, dass aktuell weder Testkonto noch Login-Oberfläche existieren. Sicherheitsanforderungen dieses Projekts sind kein Ersatz für die Authentifizierungs- und Geheimnisverwaltung in den dafür zuständigen SDLC-Komponenten.
 
+## Git-Historie und Pull Requests
+
+Für freigegebene Historienbereinigungen gilt die lokale
+[Checkliste](../.agents/skills/git-historienbereinigung/SKILL.md): Zugangsdaten zuerst
+sperren oder rotieren, Referenzen und Sicherungen prüfen und GitHub-PR-Refs gesondert behandeln.
