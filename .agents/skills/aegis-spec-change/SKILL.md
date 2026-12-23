@@ -5,7 +5,7 @@ description: Use when editing Aegis security and software-supply-chain scope, re
 
 # Aegis spec change
 
-Keep Aegis explicitly at its documented design stage. Before editing, read [the engineering guide](../../../docs/engineering-guide.md), [vision](../../../specs/01-vision-und-abgrenzung.md), [requirements](../../../specs/02-anforderungen.md), [interfaces](../../../specs/03-schnittstellen-und-ereignisse.md), and [architecture plan](../../../specs/04-architektur-und-plan.md).
+Keep planned and implemented behavior apart. Before editing, read [the engineering guide](../../../docs/engineering-guide.md), [vision](../../../specs/01-vision-und-abgrenzung.md), [requirements](../../../specs/02-anforderungen.md), [interfaces](../../../specs/03-schnittstellen-und-ereignisse.md), and [architecture plan](../../../specs/04-architektur-und-plan.md).
 
 ## Checklist
 
@@ -13,5 +13,5 @@ Keep Aegis explicitly at its documented design stage. Before editing, read [the 
 2. Preserve requirement IDs and existing vocabulary. Add or update traceability in every affected spec.
 3. Update interface/event contracts and architecture whenever the behavior crosses a component boundary.
 4. Separate approved requirements, proposals, and unresolved decisions. Never describe a proposal as shipped behavior.
-5. Verify local Markdown links and run `git diff --check`. No executable test suite is documented for this repository.
+5. Compare each claim with `src/` and the README section "Grenzen": the specs describe more than the code does. Run `pytest`, `python demo/run_demo.py` and `git diff --check`, and check Markdown links.
 
