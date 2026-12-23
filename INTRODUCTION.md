@@ -1,25 +1,24 @@
-# Einführung in Aegis
+# Einstieg in Aegis
 
-Aegis ist als Sicherheitsschleuse zwischen Build und Deploy geplant. Es soll Befunde integrierter Scanner gegen eine versionierte Richtlinie auswerten und auch nach einem Release neue Schwachstellen verfolgen.
+Eine Richtlinie über alle Scanner. Ausnahmen brauchen Grund und Besitzer und laufen von selbst ab.
 
-![Geplanter Aegis-Ablauf](docs/overview.svg)
+1. Die Demo starten: `python demo/run_demo.py`. Sie zeigt den guten und den schlechten Fall.
+2. Das Werkzeug auf ein eigenes Repo loslassen: `aegis gate security-reports --environment staging`.
+3. Bei Interesse in die CI nehmen, siehe [README](README.md#in-github-actions).
 
-## Erste Schritte
+Was Aegis nicht kann, steht im [README unter Grenzen](README.md#grenzen).
 
-1. Lies [Vision und Abgrenzung](specs/01-vision-und-abgrenzung.md), insbesondere die Grenzen zu Foundry, Slipway und Phoenix.
-2. Prüfe die [Anforderungen und Akzeptanzkriterien](specs/02-anforderungen.md), etwa zu Gate, Ausnahmen und Überwachung.
-3. Nutze den [Schnittstellenentwurf](specs/03-schnittstellen-und-ereignisse.md) für geplante CLI, API und Ereignisse; der [Umsetzungsplan](specs/04-architektur-und-plan.md) nennt Meilensteine und Abhängigkeiten.
+## Aufbau
 
-Das Repository enthält derzeit nur Entwürfe. Es gibt noch keine Installation oder ausführbare Projekt-CLI. `aegis scan` und die beschriebenen Dienste sind Zielbild, keine verfügbaren Befehle.
+Code in `src/aegis/`, Tests in `tests/`:
 
-## Lokale Testdaten
+- `cli.py`: Sicherheits-Gate über alle Scanner. Exit-Codes: 0 bestanden, 1 nicht bestanden, 2 Fehler.
+- `events.py`: Ereignisse im Umschlag sdlc-event/v1. Werkzeuge schreiben JSON-Zeilen; gesendet wird getrennt.
+- `findings.py`: Ausgaben verschiedener Scanner in eine Form bringen. Geheimniswerte werden nie übernommen.
+- `gate.py`: Befunde, Richtlinie und Ausnahmen zu einem Ergebnis verrechnen.
+- `policy.py`: Richtlinie laden. Ein Repo darf sie verschärfen, nie lockern.
+- `scan.py`: Vorhandene Scanner als Container starten. Aegis scannt nicht selbst.
+- `vex.py`: Ausnahmen als OpenVEX-Dateien. Jede läuft ab, und Geheimnisse lassen sich nicht ausnehmen.
 
-Es gibt weder Testkonten noch ausführbare Testdaten oder eine Login-Oberfläche.
-Der derzeitige Umfang und die vorgesehenen Grenzen sind in
-[docs/local-demo.md](docs/local-demo.md) dokumentiert.
-
-## Engineering-Leitfaden und Agenten
-
-- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
-- [Agent-Anweisungen](AGENTS.md)
-- [Skills](.agents/skills/) und [Agents](.agents/agents/)
+Die [Specs](specs/) beschreiben das Zielbild und sind weiter gefasst als der Code. Regeln für Änderungen stehen im
+[Engineering-Leitfaden](docs/engineering-guide.md).

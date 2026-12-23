@@ -1,12 +1,14 @@
-# Aegis: lokaler Testumfang
+# Aegis: Demo und lokale Daten
 
-Weiterführende Projekt- und Änderungsregeln: [Engineering- und Spezifikationsleitfaden](engineering-guide.md).
+```bash
+pip install -e ".[test]"
+python demo/run_demo.py
+pytest
+```
 
-Aegis ist derzeit ein Entwurf und enthält keine lauffähige Anwendung, CLI,
-Login-Seite oder Testkonten. `aegis scan` und die beschriebenen Scanner-
-Integrationen sind geplantes Verhalten, keine lokal ausführbaren Befehle.
+Die Demo nutzt nur erfundene Daten (`example.org`) und schreibt nach `out/demo`. Der Ordner wird bei jedem Lauf neu
+angelegt und nicht eingecheckt. Weicht ein Schritt vom erwarteten Exit-Code ab, bricht sie ab; die CI führt sie deshalb mit aus.
 
-Nutze für den aktuellen Stand die versionierten Specs und
-Akzeptanzkriterien. Es gibt keine erzeugten synthetischen Laufzeitdaten und
-keinen authentifizierten UI-Screenshot. Einstieg: [README](../README.md) und
-[INTRODUCTION](../INTRODUCTION.md).
+Es gibt keine Anwendung mit Login und daher keine Testkonten.
+
+Regeln für Änderungen: [Engineering-Leitfaden](engineering-guide.md) · [README](../README.md)

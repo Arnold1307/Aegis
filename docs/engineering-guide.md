@@ -2,7 +2,15 @@
 
 ## Zweck und aktueller Stand
 
-Aegis beschreibt den Sicherheits- und Lieferkettenbereich der SDLC-Plattform. Dieses Repository ist laut [README](../README.md) ein Entwurf; es enthält derzeit Spezifikationen, keine ausführbare Anwendung. Die Dokumente legen ein Zielbild fest und belegen keine bereits implementierten Funktionen.
+Aegis ist ein Kommandozeilen-Werkzeug in Python (`src/aegis/`) mit Tests und Demo. Die Specs beschreiben ein weiter gefasstes Zielbild. Was davon fehlt oder bewusst anders gelöst ist, steht im [README unter Grenzen](../README.md#grenzen).
+
+## Regeln für den Code
+
+- Python 3.12, so wenig Abhängigkeiten wie möglich. Fertige Werkzeuge aufrufen, nicht nachbauen.
+- Neues Verhalten zuerst als Test. `pytest` und `python demo/run_demo.py` müssen grün sein.
+- Fehlt ein Beleg, ist das Ergebnis „nicht belegt“, nie „in Ordnung“.
+- Fremde Eingaben nie durch eine Shell geben, Geheimnisse und Personendaten nie ausgeben.
+- Neue oder geänderte Ereignisse brauchen Schema und Fixture in `sdlc-contracts`.
 
 ## Verbindliche Dokumente
 
@@ -21,7 +29,7 @@ Bei Widersprüchen darf dieser Leitfaden die Spezifikationen nicht stillschweige
 2. Betroffene Anforderungen und Schnittstellen identifizieren; IDs und bestehende Begriffe unverändert weiterverwenden.
 3. Anforderungen, Ereignisse und Architektur gemeinsam aktualisieren, wenn die Änderung mehrere Ebenen betrifft.
 4. Noch nicht freigegebene oder implementierte Inhalte als Entwurf kennzeichnen. Keine Endpunkte, Konten, Tests oder Betriebsfunktionen erfinden.
-5. Querverweise prüfen und `git diff --check` ausführen. Für dieses Dokumenten-Repository keine Laufzeit- oder Anwendungstests behaupten.
+5. Links prüfen, `pytest`, `python demo/run_demo.py` und `git diff --check` ausführen.
 
 ## Abgrenzung
 
